@@ -36,7 +36,16 @@ module.exports = {
       warnings: false,
       errors: true
     },
-    before: require('./mock/mock-server.js')
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/api': '/api'
+        }
+      }
+    }
+    // before: require('./mock/mock-server.js') // 注释掉mock服务，使用真实后端接口
   },
   configureWebpack: {
     // provide the app's title in webpack's name field, so that

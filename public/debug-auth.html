@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 认证诊断工具</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    h2 {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      font-family: 'Courier New', monospace;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #48bb78;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #38a169;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+    }
+
+    .btn-warning {
+      background: #ed8936;
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background: #dd6b20;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .success {
+      background: #f0fff4;
+      border: 2px solid #48bb78;
+      color: #22543d;
+    }
+
+    .error {
+      background: #fff5f5;
+      border: 2px solid #f56565;
+      color: #742a2a;
+    }
+
+    .info {
+      background: #ebf8ff;
+      border: 2px solid #4299e1;
+      color: #2c5282;
+    }
+
+    .warning {
+      background: #fffaf0;
+      border: 2px solid #ed8936;
+      color: #7c2d12;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .status-item {
+      padding: 15px;
+      border-radius: 6px;
+      background: #f7fafc;
+      border-left: 4px solid #cbd5e0;
+    }
+
+    .status-item.ok {
+      border-left-color: #48bb78;
+      background: #f0fff4;
+    }
+
+    .status-item.fail {
+      border-left-color: #f56565;
+      background: #fff5f5;
+    }
+
+    .status-label {
+      font-size: 12px;
+      color: #718096;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2d3748;
+      word-break: break-all;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .tips {
+      background: #fffaf0;
+      padding: 15px;
+      border-radius: 6px;
+      border-left: 4px solid #ed8936;
+      margin-top: 20px;
+    }
+
+    .tips h3 {
+      color: #7c2d12;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .tips ul {
+      margin-left: 20px;
+      color: #744210;
+    }
+
+    .tips li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🔍 API 认证诊断工具</h1>
+      <p class="subtitle">快速诊断 /statistics/popular-tasks 接口 401 错误</p>
+
+      <div class="input-group">
+        <label>API 地址:</label>
+        <input type="text" id="apiUrl" value="http://localhost:3000/api/statistics/popular-tasks" />
+      </div>
+
+      <div class="input-group">
+        <label>Token (Bearer Token):</label>
+        <textarea id="token" placeholder="粘贴 Token 或从 Cookie 中自动获取"></textarea>
+      </div>
+
+      <div>
+        <button class="btn btn-primary" onclick="testAPI()">🚀 测试 API</button>
+        <button class="btn btn-secondary" onclick="checkFrontendStatus()">🔍 检查前端状态</button>
+        <button class="btn btn-warning" onclick="getTokenFromCookie()">🍪 从 Cookie 获取 Token</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>📊 前端状态检查</h2>
+      <div id="statusResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>💡 常见问题解决方案</h2>
+      <div class="tips">
+        <h3>如果显示 "Token 不存在":</h3>
+        <ul>
+          <li>请先登录系统: <a href="http://localhost:9529/#/login" target="_blank">http://localhost:9529/#/login</a></li>
+          <li>登录后刷新此页面，点击 "从 Cookie 获取 Token"</li>
+          <li>或者手动从浏览器开发者工具中复制 Token</li>
+        </ul>
+      </div>
+
+      <div class="tips">
+        <h3>如果 API 测试返回 401:</h3>
+        <ul>
+          <li>Token 可能已过期，请重新登录</li>
+          <li>检查用户状态是否正常（status = 1）</li>
+          <li>确认后端服务正在运行</li>
+          <li>查看后端控制台日志获取详细错误信息</li>
+        </ul>
+      </div>
+
+      <div class="tips">
+        <h3>如果 API 测试返回网络错误:</h3>
+        <ul>
+          <li>确认后端服务正在运行: <code>cd server && npm run dev</code></li>
+          <li>检查 API 地址是否正确</li>
+          <li>查看浏览器 Console 是否有 CORS 错误</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 从 Cookie 获取 Token
+    function getTokenFromCookie() {
+      const cookieName = 'vue_admin_template_token';
+      const cookies = document.cookie.split(';');
+      let token = '';
+
+      for (let cookie of cookies) {
+        const [name, value] = cookie.trim().split('=');
+        if (name === cookieName) {
+          token = decodeURIComponent(value);
+          break;
+        }
+      }
+
+      if (token) {
+        document.getElementById('token').value = token;
+        showResult('success', `✅ Token 已从 Cookie 中获取:\n${token.substring(0, 50)}...`);
+      } else {
+        showResult('error', `❌ 未在 Cookie 中找到 Token\n\nCookie 名称: ${cookieName}\n当前所有 Cookie: ${document.cookie || '(空)'}\n\n请先登录: http://localhost:9529/#/login`);
+      }
+    }
+
+    // 测试 API
+    async function testAPI() {
+      const apiUrl = document.getElementById('apiUrl').value;
+      const token = document.getElementById('token').value.trim();
+
+      if (!token) {
+        showResult('error', '❌ 请先输入 Token 或从 Cookie 获取');
+        return;
+      }
+
+      showResult('info', '⏳ 正在测试 API...');
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showResult('success', `✅ API 测试成功!\n\n状态码: ${response.status}\n响应数据:\n${JSON.stringify(data, null, 2)}`);
+        } else {
+          showResult('error', `❌ API 返回错误\n\n状态码: ${response.status}\n错误信息:\n${JSON.stringify(data, null, 2)}\n\n可能原因:\n- Token 已过期\n- 用户状态异常（status != 1）\n- Token 格式不正确\n- 用户不存在`);
+        }
+      } catch (error) {
+        showResult('error', `❌ 网络请求失败\n\n错误信息: ${error.message}\n\n可能原因:\n- 后端服务未启动\n- API 地址错误\n- CORS 跨域问题\n\n请检查:\n1. 后端是否运行: http://localhost:3000\n2. 浏览器 Console 是否有错误\n3. 是否有网络代理或防火墙阻止`);
+      }
+    }
+
+    // 检查前端状态
+    function checkFrontendStatus() {
+      const statusHTML = [];
+
+      // 检查 Cookie
+      const cookieToken = getCookie('vue_admin_template_token');
+      statusHTML.push(createStatusItem(
+        'Cookie Token',
+        cookieToken ? '✅ 存在' : '❌ 不存在',
+        cookieToken ? 'ok' : 'fail',
+        cookieToken ? cookieToken.substring(0, 30) + '...' : '-'
+      ));
+
+      // 检查 LocalStorage
+      const localStorageKeys = Object.keys(localStorage);
+      statusHTML.push(createStatusItem(
+        'LocalStorage',
+        localStorageKeys.length > 0 ? `✅ ${localStorageKeys.length} 个键` : '❌ 空',
+        localStorageKeys.length > 0 ? 'ok' : 'fail',
+        localStorageKeys.join(', ') || '-'
+      ));
+
+      // 检查 SessionStorage
+      const sessionStorageKeys = Object.keys(sessionStorage);
+      statusHTML.push(createStatusItem(
+        'SessionStorage',
+        sessionStorageKeys.length > 0 ? `✅ ${sessionStorageKeys.length} 个键` : '空',
+        sessionStorageKeys.length > 0 ? 'ok' : 'info',
+        sessionStorageKeys.join(', ') || '-'
+      ));
+
+      // 检查 URL
+      statusHTML.push(createStatusItem(
+        '当前页面',
+        window.location.href,
+        'info',
+        '-'
+      ));
+
+      // 检查 Referer
+      statusHTML.push(createStatusItem(
+        'Referer',
+        document.referrer || '直接访问',
+        'info',
+        '-'
+      ));
+
+      document.getElementById('statusResult').innerHTML = `
+        <div class="status-grid">
+          ${statusHTML.join('')}
+        </div>
+        <div class="result info" style="margin-top: 20px;">
+📋 诊断建议:
+
+1. Cookie Token ${cookieToken ? '存在' : '不存在'}
+   ${!cookieToken ? '   → 请先登录: http://localhost:9529/#/login' : '   → Token 正常，可以继续测试 API'}
+
+2. 检查后端服务
+   → 访问: http://localhost:3000/api/auth/info
+   → 应该返回 401 或服务器信息
+
+3. 如果 Token 存在但 API 仍然 401
+   → Token 可能已过期，请重新登录
+   → 检查用户状态: SELECT * FROM users WHERE username='admin'
+   → 查看后端控制台日志
+
+4. 网络请求检查
+   → 打开浏览器开发者工具 (F12)
+   → Network 标签查看请求详情
+   → Console 标签查看错误信息
+        </div>
+      `;
+    }
+
+    // 辅助函数
+    function getCookie(name) {
+      const cookies = document.cookie.split(';');
+      for (let cookie of cookies) {
+        const [key, value] = cookie.trim().split('=');
+        if (key === name) {
+          return decodeURIComponent(value);
+        }
+      }
+      return null;
+    }
+
+    function createStatusItem(label, value, type, detail) {
+      return `
+        <div class="status-item ${type}">
+          <div class="status-label">${label}</div>
+          <div class="status-value">${value}</div>
+          ${detail !== '-' ? `<div style="font-size: 12px; color: #718096; margin-top: 5px; word-break: break-all;">${detail}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function showResult(type, message) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+    }
+
+    // 页面加载时自动检查
+    window.onload = function() {
+      getTokenFromCookie();
+      checkFrontendStatus();
+    };
+  </script>
+</body>
+</html>

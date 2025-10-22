@@ -48,6 +48,11 @@
         <span> password: any</span>
       </div>
 
+      <div class="tips" style="margin-top: 20px; text-align: center;">
+        <span>还没有账号？</span>
+        <router-link to="/register" style="color: #409EFF; text-decoration: none;">立即注册</router-link>
+      </div>
+
     </el-form>
   </div>
 </template>
@@ -75,7 +80,7 @@ export default {
     return {
       loginForm: {
         username: 'admin',
-        password: '111111'
+        password: '123456'
       },
       loginRules: {
         username: [{ required: true, trigger: 'blur', validator: validateUsername }],
@@ -109,12 +114,22 @@ export default {
       this.$refs.loginForm.validate(valid => {
         if (valid) {
           this.loading = true
-          this.$store.dispatch('user/login', this.loginForm).then(() => {
-            this.$router.push({ path: this.redirect || '/' })
-            this.loading = false
-          }).catch(() => {
-            this.loading = false
-          })
+          this.$store.dispatch('user/login', this.loginForm)
+            .then(() => {
+              this.$message({
+                message: '登录成功',
+                type: 'success',
+                duration: 2000
+              })
+              this.$router.push({ path: this.redirect || '/' })
+              this.loading = false
+            })
+            .catch(error => {
+              // 错误信息已在 request.js 中通过 Message 显示
+              // 这里只需要停止 loading 状态
+              this.loading = false
+              console.error('登录失败:', error)
+            })
         } else {
           console.log('error submit!!')
           return false
