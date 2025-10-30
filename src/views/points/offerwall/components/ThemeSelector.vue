@@ -17,14 +17,24 @@
             @click="selectTheme(theme.value)"
           >
             <div class="theme-preview" :style="{ background: theme.gradient }">
-              <div class="theme-header" :style="{ backgroundColor: theme.headerColor }">
+              <div
+                class="theme-header"
+                :style="{ backgroundColor: theme.headerColor }"
+              >
                 <div class="theme-line" />
               </div>
-              <div class="theme-content" :style="{ backgroundColor: theme.contentColor }">
+              <div
+                class="theme-content"
+                :style="{ backgroundColor: theme.contentColor }"
+              >
                 <div class="theme-line" />
               </div>
             </div>
-            <el-radio v-model="selectedTheme" :label="theme.value" class="theme-radio">
+            <el-radio
+              v-model="selectedTheme"
+              :label="theme.value"
+              class="theme-radio"
+            >
               {{ theme.label }}
             </el-radio>
           </div>
@@ -53,13 +63,24 @@
 
       <div class="preview-container">
         <div class="preview-phone">
-          <div class="phone-header" :style="{ backgroundColor: currentTheme.headerBg }">
+          <div
+            class="phone-header"
+            :style="{ backgroundColor: currentTheme.headerBg }"
+          >
             <div class="hamburger-icon">☰</div>
-            <div class="header-title" :style="{ color: currentTheme.headerText }">Title message</div>
+            <div
+              class="header-title"
+              :style="{ color: currentTheme.headerText }"
+            >
+              Title message
+            </div>
             <div class="close-icon">✕</div>
           </div>
 
-          <div class="phone-content" :style="{ backgroundColor: currentTheme.contentBg }">
+          <div
+            class="phone-content"
+            :style="{ backgroundColor: currentTheme.contentBg }"
+          >
             <!-- 任务列表 -->
             <div
               v-for="(task, index) in previewTasks"
@@ -67,23 +88,38 @@
               class="task-item"
               :style="{
                 backgroundColor: currentTheme.itemBg,
-                borderBottom: `2px solid ${currentTheme.itemBorderColor || currentTheme.itemBg}`
+                borderBottom: `2px solid ${
+                  currentTheme.itemBorderColor || currentTheme.itemBg
+                }`,
               }"
             >
               <div class="task-icon">
-                <div class="icon-placeholder" :style="{ backgroundColor: task.iconBg }">
+                <div
+                  class="icon-placeholder"
+                  :style="{ backgroundColor: task.iconBg }"
+                >
                   {{ task.iconText }}
                 </div>
               </div>
               <div class="task-info">
-                <div class="task-title" :style="{ color: currentTheme.titleColor }">{{ task.title }}</div>
-                <div class="task-subtitle" :style="{ color: currentTheme.subtitleColor }">{{ task.subtitle }}</div>
+                <div
+                  class="task-title"
+                  :style="{ color: currentTheme.titleColor }"
+                >
+                  {{ task.title }}
+                </div>
+                <div
+                  class="task-subtitle"
+                  :style="{ color: currentTheme.subtitleColor }"
+                >
+                  {{ task.subtitle }}
+                </div>
               </div>
               <div
                 class="task-reward"
                 :style="{
                   backgroundColor: currentTheme.buttonBg,
-                  color: currentTheme.buttonText
+                  color: currentTheme.buttonText,
                 }"
               >
                 <span class="coin-icon">🪙</span>
@@ -100,244 +136,244 @@
 
 <script>
 export default {
-  name: 'ThemeSelector',
+  name: "ThemeSelector",
   props: {
     value: {
       type: String,
-      default: 'clean'
+      default: "clean",
     },
     // 接收实时的颜色配置
     customColors: {
       type: Object,
-      default: null
-    }
+      default: null,
+    },
   },
   data() {
     return {
       selectedTheme: this.value,
-      previewTab: 'system',
+      previewTab: "system",
 
       themes: [
         {
-          value: 'clean',
-          label: 'Clean',
-          gradient: 'linear-gradient(to bottom, #e8e8e8, #f5f5f5)',
-          headerColor: '#e8e8e8',
-          contentColor: '#f5f5f5',
+          value: "clean",
+          label: "Clean",
+          gradient: "linear-gradient(to bottom, #e8e8e8, #f5f5f5)",
+          headerColor: "#e8e8e8",
+          contentColor: "#f5f5f5",
           // 预览样式配置
-          headerBg: '#f5f5f5',
-          headerText: '#333333',
-          contentBg: '#ffffff',
-          itemBg: '#f9f9f9',
-          itemBorderColor: '#eaeaea', // 边缘颜色
-          titleColor: '#333333',
-          subtitleColor: '#666666',
-          buttonBg: '#e0e0e0',
-          buttonText: '#333333',
-          backgroundColor: '#f0f0f0',
+          headerBg: "#f5f5f5",
+          headerText: "#333333",
+          contentBg: "#ffffff",
+          itemBg: "#f9f9f9",
+          itemBorderColor: "#eaeaea", // 边缘颜色
+          titleColor: "#333333",
+          subtitleColor: "#666666",
+          buttonBg: "#e0e0e0",
+          buttonText: "#333333",
+          backgroundColor: "#f0f0f0",
           // 表单颜色配置
           colors: {
-            title_text: '文本',
-            title_color: '#333333',
-            title_bg: '#ffffff',
-            ad_text: '标题',
-            ad_text_color: '#a2a2a2',
-            ad_bg: '边缘',
-            ad_bg_color: '#eaeaea',
-            ad_button_text: '文本',
-            ad_button_color: '#ffffff',
-            ad_button_bg: '#999999',
-            vc_reward_text: '文本',
-            vc_reward_color: '#808080',
-            background: '背景',
-            background_color: '#d2d2d2'
-          }
+            title_text: "文本",
+            title_color: "#333333",
+            title_bg: "#ffffff",
+            ad_text: "标题",
+            ad_text_color: "#a2a2a2",
+            ad_bg: "边缘",
+            ad_bg_color: "#eaeaea",
+            ad_button_text: "文本",
+            ad_button_color: "#ffffff",
+            ad_button_bg: "#999999",
+            vc_reward_text: "文本",
+            vc_reward_color: "#808080",
+            background: "背景",
+            background_color: "#d2d2d2",
+          },
         },
         {
-          value: 'bw',
-          label: 'B&W',
-          gradient: 'linear-gradient(to bottom, #333, #666)',
-          headerColor: '#333',
-          contentColor: '#666',
+          value: "bw",
+          label: "B&W",
+          gradient: "linear-gradient(to bottom, #333, #666)",
+          headerColor: "#333",
+          contentColor: "#666",
           // 预览样式配置
-          headerBg: '#2c2c2c',
-          headerText: '#ffffff',
-          contentBg: '#1a1a1a',
-          itemBg: '#333333',
-          itemBorderColor: '#4b5e7b', // 边缘颜色
-          titleColor: '#ffffff',
-          subtitleColor: '#cccccc',
-          buttonBg: '#000000',
-          buttonText: '#ffffff',
-          backgroundColor: '#0a0a0a',
+          headerBg: "#2c2c2c",
+          headerText: "#ffffff",
+          contentBg: "#1a1a1a",
+          itemBg: "#333333",
+          itemBorderColor: "#4b5e7b", // 边缘颜色
+          titleColor: "#ffffff",
+          subtitleColor: "#cccccc",
+          buttonBg: "#000000",
+          buttonText: "#ffffff",
+          backgroundColor: "#0a0a0a",
           // 表单颜色配置
           colors: {
-            title_text: '文本',
-            title_color: '#ffffff',
-            title_bg: '#333333',
-            ad_text: '标题',
-            ad_text_color: '#eef3ff',
-            ad_bg: '边缘',
-            ad_bg_color: '#4b5e7b',
-            ad_button_text: '文本',
-            ad_button_color: '#ffffff',
-            ad_button_bg: '#000000',
-            vc_reward_text: '文本',
-            vc_reward_color: '#cccccc',
-            background: '背景',
-            background_color: '#d2d2d2'
-          }
+            title_text: "文本",
+            title_color: "#ffffff",
+            title_bg: "#333333",
+            ad_text: "标题",
+            ad_text_color: "#eef3ff",
+            ad_bg: "边缘",
+            ad_bg_color: "#4b5e7b",
+            ad_button_text: "文本",
+            ad_button_color: "#ffffff",
+            ad_button_bg: "#000000",
+            vc_reward_text: "文本",
+            vc_reward_color: "#cccccc",
+            background: "背景",
+            background_color: "#d2d2d2",
+          },
         },
         {
-          value: 'deep_blue',
-          label: 'Deep Blue',
-          gradient: 'linear-gradient(to bottom, #1e3a8a, #3b82f6)',
-          headerColor: '#1e3a8a',
-          contentColor: '#3b82f6',
+          value: "deep_blue",
+          label: "Deep Blue",
+          gradient: "linear-gradient(to bottom, #1e3a8a, #3b82f6)",
+          headerColor: "#1e3a8a",
+          contentColor: "#3b82f6",
           // 预览样式配置
-          headerBg: '#1e40af',
-          headerText: '#ffffff',
-          contentBg: '#1e3a8a',
-          itemBg: '#2563eb',
-          itemBorderColor: '#324159', // 边缘颜色
-          titleColor: '#ffffff',
-          subtitleColor: '#bfdbfe',
-          buttonBg: '#3b82f6',
-          buttonText: '#ffffff',
-          backgroundColor: '#172554',
+          headerBg: "#1e40af",
+          headerText: "#ffffff",
+          contentBg: "#1e3a8a",
+          itemBg: "#2563eb",
+          itemBorderColor: "#324159", // 边缘颜色
+          titleColor: "#ffffff",
+          subtitleColor: "#bfdbfe",
+          buttonBg: "#3b82f6",
+          buttonText: "#ffffff",
+          backgroundColor: "#172554",
           // 表单颜色配置（根据截图）
           colors: {
-            title_text: '文本',
-            title_color: '#ffffff',
-            title_bg: '#0052b7',
-            ad_text: '标题',
-            ad_text_color: '#eef3ff',
-            ad_bg: '边缘',
-            ad_bg_color: '#324159',
-            ad_button_text: '文本',
-            ad_button_color: '#ffffff',
-            ad_button_bg: '#009ca0',
-            vc_reward_text: '文本',
-            vc_reward_color: '#99d7f3',
-            background: '背景',
-            background_color: '#d2d2d2'
-          }
+            title_text: "文本",
+            title_color: "#ffffff",
+            title_bg: "#0052b7",
+            ad_text: "标题",
+            ad_text_color: "#eef3ff",
+            ad_bg: "边缘",
+            ad_bg_color: "#324159",
+            ad_button_text: "文本",
+            ad_button_color: "#ffffff",
+            ad_button_bg: "#009ca0",
+            vc_reward_text: "文本",
+            vc_reward_color: "#99d7f3",
+            background: "背景",
+            background_color: "#d2d2d2",
+          },
         },
         {
-          value: 'tappy',
-          label: 'Tappy',
-          gradient: 'linear-gradient(to bottom, #dc2626, #f87171)',
-          headerColor: '#dc2626',
-          contentColor: '#f87171',
+          value: "tappy",
+          label: "Tappy",
+          gradient: "linear-gradient(to bottom, #dc2626, #f87171)",
+          headerColor: "#dc2626",
+          contentColor: "#f87171",
           // 预览样式配置
-          headerBg: '#dc2626',
-          headerText: '#ffffff',
-          contentBg: '#fef2f2',
-          itemBg: '#ffffff',
-          itemBorderColor: '#fecaca', // 边缘颜色
-          titleColor: '#7f1d1d',
-          subtitleColor: '#991b1b',
-          buttonBg: '#f97316',
-          buttonText: '#ffffff',
-          backgroundColor: '#fee2e2',
+          headerBg: "#dc2626",
+          headerText: "#ffffff",
+          contentBg: "#fef2f2",
+          itemBg: "#ffffff",
+          itemBorderColor: "#fecaca", // 边缘颜色
+          titleColor: "#7f1d1d",
+          subtitleColor: "#991b1b",
+          buttonBg: "#f97316",
+          buttonText: "#ffffff",
+          backgroundColor: "#fee2e2",
           // 表单颜色配置
           colors: {
-            title_text: '文本',
-            title_color: '#ffffff',
-            title_bg: '#dc2626',
-            ad_text: '标题',
-            ad_text_color: '#7f1d1d',
-            ad_bg: '边缘',
-            ad_bg_color: '#fecaca',
-            ad_button_text: '文本',
-            ad_button_color: '#ffffff',
-            ad_button_bg: '#f97316',
-            vc_reward_text: '文本',
-            vc_reward_color: '#991b1b',
-            background: '背景',
-            background_color: '#d2d2d2'
-          }
+            title_text: "文本",
+            title_color: "#ffffff",
+            title_bg: "#dc2626",
+            ad_text: "标题",
+            ad_text_color: "#7f1d1d",
+            ad_bg: "边缘",
+            ad_bg_color: "#fecaca",
+            ad_button_text: "文本",
+            ad_button_color: "#ffffff",
+            ad_button_bg: "#f97316",
+            vc_reward_text: "文本",
+            vc_reward_color: "#991b1b",
+            background: "背景",
+            background_color: "#d2d2d2",
+          },
         },
         {
-          value: 'tapout',
-          label: 'Tapout',
-          gradient: 'linear-gradient(to bottom, #7c2d12, #ea580c)',
-          headerColor: '#7c2d12',
-          contentColor: '#ea580c',
+          value: "tapout",
+          label: "Tapout",
+          gradient: "linear-gradient(to bottom, #7c2d12, #ea580c)",
+          headerColor: "#7c2d12",
+          contentColor: "#ea580c",
           // 预览样式配置
-          headerBg: '#7c2d12',
-          headerText: '#ffffff',
-          contentBg: '#431407',
-          itemBg: '#78350f',
-          itemBorderColor: '#4c1c09', // 边缘颜色
-          titleColor: '#ffffff',
-          subtitleColor: '#fef3c7',
-          buttonBg: '#dc2626',
-          buttonText: '#ffffff',
-          backgroundColor: '#292524',
+          headerBg: "#7c2d12",
+          headerText: "#ffffff",
+          contentBg: "#431407",
+          itemBg: "#78350f",
+          itemBorderColor: "#4c1c09", // 边缘颜色
+          titleColor: "#ffffff",
+          subtitleColor: "#fef3c7",
+          buttonBg: "#dc2626",
+          buttonText: "#ffffff",
+          backgroundColor: "#292524",
           // 表单颜色配置
           colors: {
-            title_text: '文本',
-            title_color: '#3d110b',
-            title_bg: '#ffffff',
-            ad_text: '标题',
-            ad_text_color: '#52a0c',
-            ad_bg: '边缘',
-            ad_bg_color: '#d0ecc2',
-            ad_button_text: '文本',
-            ad_button_color: '#ffffff',
-            ad_button_bg: '#ef3e34',
-            vc_reward_text: '文本',
-            vc_reward_color: '#ff65a0',
-            background: '背景',
-            background_color: '#cdc4ca'
-          }
-        }
+            title_text: "文本",
+            title_color: "#3d110b",
+            title_bg: "#ffffff",
+            ad_text: "标题",
+            ad_text_color: "#52a0c",
+            ad_bg: "边缘",
+            ad_bg_color: "#d0ecc2",
+            ad_button_text: "文本",
+            ad_button_color: "#ffffff",
+            ad_button_bg: "#ef3e34",
+            vc_reward_text: "文本",
+            vc_reward_color: "#ff65a0",
+            background: "背景",
+            background_color: "#cdc4ca",
+          },
+        },
       ],
 
       // 预览任务数据
       previewTasks: [
         {
-          iconBg: '#333333',
-          iconText: 'abc',
-          title: 'Check out the ABC news!',
-          subtitle: 'Watch a video...',
-          reward: '30',
-          rewardSub: '15'
+          iconBg: "#333333",
+          iconText: "abc",
+          title: "Check out the ABC news!",
+          subtitle: "Watch a video...",
+          reward: "30",
+          rewardSub: "15",
         },
         {
-          iconBg: '#ff6600',
-          iconText: '',
-          title: 'Register today for your FREE Sample of Tide!',
-          subtitle: 'Register Now!',
-          reward: '360',
-          rewardSub: '180'
+          iconBg: "#ff6600",
+          iconText: "",
+          title: "Register today for your FREE Sample of Tide!",
+          subtitle: "Register Now!",
+          reward: "360",
+          rewardSub: "180",
         },
         {
-          iconBg: '#8b3a3a',
-          iconText: '',
-          title: 'Join Disney Movie Club Today!',
-          subtitle: 'Subscribe Now',
-          reward: '520',
-          rewardSub: '260'
+          iconBg: "#8b3a3a",
+          iconText: "",
+          title: "Join Disney Movie Club Today!",
+          subtitle: "Subscribe Now",
+          reward: "520",
+          rewardSub: "260",
         },
         {
-          iconBg: '#0097a7',
-          iconText: '',
-          title: 'Play a mini-Game Of War for 60 seconds',
-          subtitle: 'Play a mini-Game of War!',
-          reward: '160',
-          rewardSub: '80'
-        }
-      ]
-    }
+          iconBg: "#0097a7",
+          iconText: "",
+          title: "Play a mini-Game Of War for 60 seconds",
+          subtitle: "Play a mini-Game of War!",
+          reward: "160",
+          rewardSub: "80",
+        },
+      ],
+    };
   },
 
   computed: {
     // 当前选中的主题配置
     currentTheme() {
-      const theme = this.themes.find(t => t.value === this.selectedTheme)
-      const baseTheme = theme || this.themes[0]
+      const theme = this.themes.find((t) => t.value === this.selectedTheme);
+      const baseTheme = theme || this.themes[0];
 
       // 如果有自定义颜色配置，则使用自定义颜色覆盖主题颜色
       if (this.customColors) {
@@ -345,37 +381,48 @@ export default {
           ...baseTheme,
           headerBg: this.customColors.title_bg || baseTheme.headerBg,
           headerText: this.customColors.title_color || baseTheme.headerText,
-          contentBg: this.customColors.ad_inner_bg || baseTheme.contentBg, // 广告图片背景 → 整体背景色
-          itemBg: this.customColors.background_color || baseTheme.itemBg, // 底部背景 → 任务项背景色
-          itemBorderColor: this.customColors.ad_bg_color || baseTheme.itemBorderColor, // 广告图片边缘
+          contentBg: this.customColors.background_color || baseTheme.contentBg, // 整体背景色
+          itemBg: this.customColors.task_item_bg || baseTheme.itemBg, // 任务条目背景色（广告背景）
+          itemBorderColor:
+            this.customColors.ad_bg_color || baseTheme.itemBorderColor, // 广告图片边缘
           titleColor: this.customColors.ad_text_color || baseTheme.titleColor,
-          subtitleColor: this.customColors.ad_content_color || baseTheme.subtitleColor,
+          subtitleColor:
+            this.customColors.ad_content_color || baseTheme.subtitleColor,
           buttonBg: this.customColors.ad_button_color || baseTheme.buttonBg,
-          buttonText: this.customColors.ad_button_text_color || baseTheme.buttonText
-        }
+          buttonText:
+            this.customColors.ad_button_text_color || baseTheme.buttonText,
+        };
       }
 
-      return baseTheme
-    }
+      return baseTheme;
+    },
   },
 
   watch: {
     value(newVal) {
-      this.selectedTheme = newVal
+      this.selectedTheme = newVal;
     },
     selectedTheme(newVal) {
-      const theme = this.themes.find(t => t.value === newVal)
-      this.$emit('input', newVal)
-      this.$emit('change', newVal, theme ? theme.colors : null)
-    }
+      const theme = this.themes.find((t) => t.value === newVal);
+      this.$emit("input", newVal);
+      this.$emit("change", newVal, theme ? theme.colors : null);
+    },
+    // 监听自定义颜色变化，确保预览实时更新
+    customColors: {
+      handler(newVal) {
+        // 强制重新计算 currentTheme
+        this.$forceUpdate();
+      },
+      deep: true,
+    },
   },
 
   methods: {
     selectTheme(themeValue) {
-      this.selectedTheme = themeValue
-    }
-  }
-}
+      this.selectedTheme = themeValue;
+    },
+  },
+};
 </script>
 
 <style lang="scss" scoped>
@@ -403,12 +450,12 @@ export default {
   transition: all 0.3s;
 
   &:hover {
-    border-color: #409EFF;
+    border-color: #409eff;
     box-shadow: 0 2px 12px rgba(64, 158, 255, 0.3);
   }
 
   &.active {
-    border-color: #409EFF;
+    border-color: #409eff;
     background-color: #ecf5ff;
   }
 }
